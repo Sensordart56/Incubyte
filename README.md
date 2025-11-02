@@ -1,5 +1,7 @@
 # Sweet Shop Management System
 
+Due to time constraints relating to unavailability of the problem statement, I have used simple html+css+javascript for the frontend instead of something more modern like react.
+
 A comprehensive full-stack web application for managing a sweet shop with user authentication, inventory management, and a modern, visually appealing interface.
 
 ## 🍭 Features
@@ -17,6 +19,24 @@ A comprehensive full-stack web application for managing a sweet shop with user a
 - **Real-time Updates**: Dynamic content loading and updates
 - **User-friendly Interface**: Intuitive navigation and smooth interactions
 - **Visual Feedback**: Loading states, notifications, and hover effects
+
+## 📸 Screenshots
+
+### Authentication
+| Login | Register |
+| :---: | :---: |
+| ![Login](images/Login.png) | ![Register](images/Register.png) |
+
+### Main Dashboard
+![Dashboard](images/Dashboard.png)
+
+### Inventory Management
+![Inventory](images/Inventory.png)
+
+### Adding and Searching for Sweets
+| Add New Sweet | Search and Filter |
+| :---: | :---: |
+| ![Add New](images/AddNew.png) | ![Search](images/Search.png) |
 
 ## 🎨 Design Philosophy
 
@@ -43,6 +63,15 @@ The application follows a modern editorial design aesthetic inspired by publicat
 - **Icons**: Font Awesome 6
 - **Typography**: Google Fonts (Playfair Display, Inter)
 - **HTTP Client**: Fetch API
+
+## My AI Usage
+
+This project was developed with the assistance of AI. The following tools were used:
+
+- **Kimi K2 OK Computer**: Created the structure of the backend and frontend and allowed easy access to frontend
+debugging.
+- **Gemini Pro API**: Used via Roo Code in VS Code for code generation, debugging, and refactoring.
+- **Claude Sonnet**: Used via GitHub Copilot for code completion and suggestions.
 
 ## 📁 Project Structure
 
@@ -151,9 +180,12 @@ Content-Type: application/json
 #### Login
 ```http
 POST /api/auth/login
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/json
 
-username=user@example.com&password=password123
+{
+    "username": "user@example.com",
+    "password": "password123"
+}
 ```
 
 ### Sweet Management Endpoints
