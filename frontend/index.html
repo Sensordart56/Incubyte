@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Shop Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-candy-cane"></i>
+                    <span>Sweet Shop</span>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" class="nav-link" onclick="showDashboard()">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#" class="nav-link" onclick="showInventory()" id="inventoryLink" style="display: none;">
+                        <i class="fas fa-boxes"></i> Inventory
+                    </a>
+                    <a href="#" class="nav-link" onclick="showLogin()" id="loginLink">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                    <a href="#" class="nav-link" onclick="logout()" id="logoutLink" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <div class="container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-cookie-bite"></i>
+                        <h2>Welcome to Sweet Shop</h2>
+                        <p>Sign in to manage your inventory</p>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" onclick="showLoginForm()">Login</button>
+                        <button class="tab-btn" onclick="showRegisterForm()">Register</button>
+                    </div>
+
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email or Username</label>
+                            <input type="text" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </form>
+
+                    <form id="registerForm" class="auth-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="regEmail">Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input type="text" id="regUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="section" style="display: none;">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Sweet Shop Dashboard</h1>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search sweets..." onkeyup="searchSweets()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <select id="categoryFilter" onchange="filterByCategory()">
+                        <option value="">All Categories</option>
+                        <option value="Chocolate">Chocolate</option>
+                        <option value="Gummy">Gummy</option>
+                        <option value="Hard Candy">Hard Candy</option>
+                        <option value="Chewy">Chewy</option>
+                        <option value="Jelly">Jelly</option>
+                        <option value="Marshmallow">Marshmallow</option>
+                    </select>
+                    
+                    <div class="price-range">
+                        <label>Price Range:</label>
+                        <input type="number" id="minPrice" placeholder="Min" step="0.01" onchange="filterByPrice()">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" placeholder="Max" step="0.01" onchange="filterByPrice()">
+                    </div>
+                </div>
+
+                <div class="sweets-grid" id="sweetsGrid">
+                    <!-- Sweets will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Inventory Section -->
+        <div id="inventorySection" class="section" style="display: none;">
+            <div class="container">
+                <div class="inventory-header">
+                    <h1>Inventory Management</h1>
+                    <button class="btn btn-primary" onclick="showAddSweetModal()">
+                        <i class="fas fa-plus"></i> Add New Sweet
+                    </button>
+                </div>
+
+                <div class="inventory-table">
+                    <table id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Inventory data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Sweet Modal -->
+        <div id="addSweetModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Sweet</h3>
+                    <span class="close" onclick="closeAddSweetModal()">&times;</span>
+                </div>
+                <form id="addSweetForm">
+                    <div class="form-group">
+                        <label for="sweetName">Name</label>
+                        <input type="text" id="sweetName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sweetCategory">Category</label>
+                        <select id="sweetCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Chocolate">Chocolate</option>
+                            <option value="Gummy">Gummy</option>
+                            <option value="Hard Candy">Hard Candy</option>
+                            <option value="Chewy">Chewy</option>
+                            <option value="Jelly">Jelly</option>
+                            <option value="Marshmallow">Marshmallow</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sweetPrice">Price</label>
+                        <input type="number" id="sweetPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sweetQuantity">Quantity</label>
+                        <input type="number" id="sweetQuantity" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sweetDescription">Description</label>
+                        <textarea id="sweetDescription" rows="3"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeAddSweetModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Sweet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Sweet Modal -->
+        <div id="editSweetModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Sweet</h3>
+                    <span class="close" onclick="closeEditSweetModal()">&times;</span>
+                </div>
+                <form id="editSweetForm">
+                    <input type="hidden" id="editSweetId">
+                    <div class="form-group">
+                        <label for="editSweetName">Name</label>
+                        <input type="text" id="editSweetName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSweetCategory">Category</label>
+                        <select id="editSweetCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Chocolate">Chocolate</option>
+                            <option value="Gummy">Gummy</option>
+                            <option value="Hard Candy">Hard Candy</option>
+                            <option value="Chewy">Chewy</option>
+                            <option value="Jelly">Jelly</option>
+                            <option value="Marshmallow">Marshmallow</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSweetPrice">Price</label>
+                        <input type="number" id="editSweetPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSweetQuantity">Quantity</label>
+                        <input type="number" id="editSweetQuantity" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSweetDescription">Description</label>
+                        <textarea id="editSweetDescription" rows="3"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeEditSweetModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Sweet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Restock Modal -->
+        <div id="restockModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Restock Sweet</h3>
+                    <span class="close" onclick="closeRestockModal()">&times;</span>
+                </div>
+                <form id="restockForm">
+                    <input type="hidden" id="restockSweetId">
+                    <div class="form-group">
+                        <label for="restockQuantity">Quantity to Add</label>
+                        <input type="number" id="restockQuantity" min="1" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeRestockModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Restock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
